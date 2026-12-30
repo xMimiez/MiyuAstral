@@ -1,0 +1,22 @@
+id = "miyu"
+name = "Miyu"
+version = "0.0.1"
+description = "A round font drawn after Miyu's logo, with hearts on every i and j."
+
+[faces]
+normal = "Miyu-Regular.ttf"
+medium = "Miyu-Medium.ttf"
+semibold = "Miyu-Bold.ttf"
+bold = "Miyu-Bold.ttf"
+extrabold = "Miyu-Bold.ttf"
+normal_italic = "Miyu-Italic.ttf"
+medium_italic = "Miyu-MediumItalic.ttf"
+semibold_italic = "Miyu-BoldItalic.ttf"
+bold_italic = "Miyu-BoldItalic.ttf"
+extrabold_italic = "Miyu-BoldItalic.ttf"
+heading = "Miyu-Bold.ttf"
+heading_italic = "Miyu-BoldItalic.ttf"
+
+[[authors]]
+name = "xMimiez"
+id = "0"

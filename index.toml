@@ -1,0 +1,10 @@
+[[bundles]]
+id = "miyu"
+name = "Miyu"
+version = "0.0.1"
+description = "Miyu's colors, paw prints and logo font in one tap."
+base = "bundles/miyu/"
+
+[[bundles.authors]]
+name = "xMimiez"
+id = "0"

@@ -1,0 +1,74 @@
+id = "miyu"
+name = "Miyu"
+version = "0.0.1"
+description = "Miyu's warm black and soft pink, with paw prints behind your chats."
+
+[colors]
+# Accents
+FF5865F2 = "FFB8496A" # buttons, badges, switches
+FF4752C4 = "FF9C3B58" # pressed outline
+FF3A48A3 = "FF8A324D" # pressed button
+FF798DF9 = "FFEE9DB0" # brand text
+FF949CF7 = "FFEE9DB0" # brand labels
+FF4D96EE = "FFF2A0B2" # links
+FF6AA8F4 = "FFEE9DB0" # focus ring
+FFA9BBFF = "FFFFC4D0" # mention text
+FFB9C8FF = "FFFFC4D0" # number on your own reaction
+3D5865F2 = "3DDC9AA6" # mention highlight
+295865F2 = "29DC9AA6" # highlighted message
+145865F2 = "14DC9AA6" # code background
+
+# Text
+FFFBFBFB = "FFFFF1F4" # strong
+FFEFEFF1 = "FFF6E4E9" # normal
+FFABACB2 = "FFC9ABB7" # subtle
+FF96979E = "FFB596A3" # muted
+FF8F9097 = "FFAC8D9A" # hint in the message box
+FF81828A = "FFA88996" # channel names
+
+# Backgrounds
+FF121214 = "FF0F0A0D"
+FF1A1A1E = "FF150F13"
+FF202024 = "FF1B1418"
+FF242429 = "FF211820"
+FF28282D = "FF271C25" # also strong text in Light
+FF2C2D32 = "FF2D212A"
+FF383A43 = "FF3A2A35"
+
+# Discord's Light theme. astral copies the swaps above onto Light's matching
+# colours, which would turn white and black pink, so those are pinned here.
+FFFFFFFF = "FFFFFFFF"
+FF000000 = "FF000000"
+FFF3F3F4 = "FFFBE9EE"
+FF2E2E34 = "FF38262F" # normal text
+FF595A63 = "FF6B4B5A" # subtle text
+FF6C6D76 = "FF7C5768" # muted text
+FF666770 = "FF765263" # channel names
+FF696A73 = "FF7A5566" # hint in the message box
+FF525FE0 = "FFA83A5B" # brand text
+FF006DD4 = "FFA83A5B" # links
+FF408EEC = "FFB8496A" # focus ring
+FF2E3C88 = "FF7D2540" # mention text
+FF273478 = "FF7D2540" # number on your own reaction
+
+[background]
+gradient = ["#2C1A21", "#150F13", "#191522"]
+image = "https://raw.githubusercontent.com/xMimiez/MiyuAstral/HEAD/paws.png"
+
+[living]
+scene = "glow"
+colors = ["#DC9AA6", "#8E4A68", "#4B4070"]
+speed = 0.5
+opacity = 0.3
+
+[radius]
+scale = 1.25
+
+[tint]
+color = "#DC9AA6"
+saturation = 0.22
+neutral = 0.3
+
+[[authors]]
+name = "xMimiez"
+id = "0"
