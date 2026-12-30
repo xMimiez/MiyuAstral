@@ -10,16 +10,19 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent
 BUNDLE = ROOT / "bundles" / "miyu"
 load = lambda p: tomllib.loads(p.read_text("utf-8"))
-theme, bundle, font = (load(BUNDLE / p) for p in ("theme.toml", "manifest.toml", "font-pack/manifest.toml"))
+theme, bundle, font, icon, shader = (load(BUNDLE / p) for p in ("theme.toml", "manifest.toml", *(f"{p}/manifest.toml" for p in ("font-pack", "icon-pack", "shader"))))
 entry = load(ROOT / "index.toml")["bundles"][0]
 
-assert theme["id"] == bundle["id"] == font["id"] == entry["id"] == BUNDLE.name
+assert theme["id"] == bundle["id"] == font["id"] == icon["id"] == shader["id"] == entry["id"] == BUNDLE.name
 for key in ("name", "version", "description"):
     assert bundle[key] == entry[key], key
 fonts = {p.name for p in (BUNDLE / "font-pack" / "fonts").iterdir()}
 assert set(font["faces"].values()) == fonts, "a face without a file, or a file without a face"
-allowed = {"theme.toml", "manifest.toml", "font-pack/manifest.toml", *(f"font-pack/fonts/{f}" for f in fonts)}
-found = {p.relative_to(BUNDLE).as_posix() for p in BUNDLE.rglob("*") if p.is_file()} - {"signature", "font-pack/signature"}
+allowed = {"theme.toml", "manifest.toml", "font-pack/manifest.toml", "icon-pack/manifest.toml", "shader/manifest.toml", "shader/shader.wgsl", *(f"font-pack/fonts/{f}" for f in fonts)}
+found = {p.relative_to(BUNDLE).as_posix() for p in BUNDLE.rglob("*") if p.is_file()}
+icons = {p for p in found if re.fullmatch(r"icon-pack/icons/ic_\w+@3x\.png", p)}
+assert icons
+found -= {"signature"} | icons
 assert found == allowed, found ^ allowed
 
 # The same steps as astral's theme_style(): each dark swap also covers the matching colour in the other looks.

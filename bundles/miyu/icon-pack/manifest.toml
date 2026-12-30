@@ -1,0 +1,17 @@
+id = "miyu"
+name = "Miyu"
+version = "0.0.1"
+description = "Round pink icons with hearts, paws and cat ears."
+
+[[authors]]
+name = "xMimiez"
+id = "0"
+
+[aliases]
+ic_mana_bell_z = "ic_mana_bell"
+ic_mana_announcements_lock = "ic_mana_announcements"
+ic_mana_announcements_warning = "ic_mana_announcements"
+ic_mana_pencil_sparkle = "ic_mana_pencil"
+ic_mana_new_user_simple = "ic_mana_user"
+ic_mana_shop_sparkle = "ic_mana_shop"
+ic_mana_boost_gem_outline = "ic_mana_boost_gem"

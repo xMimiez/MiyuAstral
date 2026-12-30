@@ -1,7 +1,7 @@
 id = "miyu"
 name = "Miyu"
 version = "0.0.1"
-description = "Miyu's warm black and soft pink, with paw prints behind your chats."
+description = "Miyu's warm black and soft pink, with a slow pink glow."
 
 [colors]
 # Accents
@@ -53,7 +53,8 @@ FF273478 = "FF7D2540" # number on your own reaction
 
 [background]
 gradient = ["#2C1A21", "#150F13", "#191522"]
-image = "https://raw.githubusercontent.com/xMimiez/MiyuAstral/HEAD/paws.png"
+# The shader draws the paws. For still ones without it, uncomment this:
+# image = "https://raw.githubusercontent.com/xMimiez/MiyuAstral/HEAD/paws.png"
 
 [living]
 scene = "glow"

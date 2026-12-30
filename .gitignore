@@ -1,4 +1,5 @@
 build/venv/
 build/*.png
+build/*.mp4
 build/preview.html
 build/__pycache__/
