@@ -1,6 +1,6 @@
 id = "miyu"
 name = "Miyu"
-version = "0.0.1"
+version = "0.0.2"
 description = "Miyu's warm black and soft pink, with a slow pink glow."
 
 [colors]

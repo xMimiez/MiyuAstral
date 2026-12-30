@@ -146,6 +146,8 @@ ICONS = {
     "lock": padlock + line("M8 10.200V7.600a4 4 0 0 1 8 0v2.600"), "lock_unlocked": padlock + line("M8 10.200V7.600a4 4 0 0 1 7.600-1.700"),
     "magnifying_glass": ring(10.6, 10.6, 6.900) + line("M15.800 15.800l4.600 4.600") + heart(10.6, 10.900, 5.4),
     "microphone": mic, "microphone_slash": slash(mic), "microphone_deny": slash(mic),
+    "more_horizontal": dot(5, 12, 2.1) + dot(12, 12, 2.1) + dot(19, 12, 2.1),
+    "more_vertical": dot(12, 5, 2.1) + dot(12, 12, 2.1) + dot(12, 19, 2.1),
     "music": line("M9 17.400V6l10-2.400v11.400") + dot(6.700, 17.600, 3.100) + dot(16.700, 15.200, 3.100),
     "nature": paw(12, 12, 20), "paw_print": paw(12, 12, 20),
     "nitro_wheel": ring(14, 12, 6.600) + heart(14, 12.300, 5.600) + line("M2.800 6.200h6.400M3.600 10.200h2.800M5 14.200h1.800"),
@@ -210,7 +212,7 @@ def main():
         (out / f"ic_mana_{name}@3x.png").write_bytes(data)
         pictures[name] = img
     (PACK / "manifest.toml").write_text(
-        'id = "miyu"\nname = "Miyu"\nversion = "0.0.1"\ndescription = "Round pink icons with hearts, paws and cat ears."\n\n'
+        'id = "miyu"\nname = "Miyu"\nversion = "0.0.2"\ndescription = "Round pink icons with hearts, paws and cat ears."\n\n'
         '[[authors]]\nname = "xMimiez"\nid = "0"\n\n[aliases]\n'
         + "".join(f'ic_mana_{a} = "ic_mana_{b}"\n' for a, b in ALIASES.items()), "utf-8", newline="\n")
     print(len(ICONS), "icons,", len(ALIASES), "aliases")

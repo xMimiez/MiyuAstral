@@ -1,6 +1,6 @@
 id = "miyu"
 name = "Miyu"
-version = "0.0.1"
+version = "0.0.2"
 description = "Paws and beating hearts that drift up behind your chats."
 colors = ["#DC9AA6", "#8E4A68"]
 speed = 1.0
