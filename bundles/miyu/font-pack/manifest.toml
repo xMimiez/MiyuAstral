@@ -1,6 +1,6 @@
 id = "miyu"
 name = "Miyu"
-version = "0.0.2"
+version = "0.0.3"
 description = "A round font drawn after Miyu's logo, with hearts on every i and j."
 
 [faces]

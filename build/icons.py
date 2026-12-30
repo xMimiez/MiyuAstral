@@ -185,6 +185,41 @@ ICONS = {
     "waveform": line("M4 10v4M8 7v10M12 3.800v16.400M16 7v10M20 10v4"), "waveform_slash": slash(line("M4 10v4M8 7v10M12 3.800v16.400M16 7v10M20 10v4")),
     "widgets": box(3.6, 3.6, 7, 7, 2.4) + box(13.4, 3.6, 7, 7, 2.4) + box(3.6, 13.4, 7, 7, 2.4) + heart(16.900, 17.200, 8.200),
 }
+
+# Ticks and pluses often sit on the theme's rose buttons, where plain pink would vanish: pale with a dark edge shows anywhere.
+lit = lambda d, w=W: (f'<path d="{d}" fill="none" stroke="#8A324D" stroke-width="{w + 1.6}" stroke-linecap="round" stroke-linejoin="round"/>'
+                      f'<path d="{d}" fill="none" stroke="#FFDCE4" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>')
+disc = lambda d, extra="": cut(dot(12, 12, 10.4), f'<g fill="none" stroke="#000" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="{d}"/></g>{extra}')
+hole = lambda x, y, r=1.4: f'<circle cx="{x}" cy="{y}" r="{r}" fill="#000"/>'
+spin = lambda body, angle: f'<g transform="rotate({angle} 12 12)">{body}</g>'
+TICK_L, TICK_S = "M3.600 12.600l5.400 5.200L20.400 6.400", "M6 12.400l3.900 3.800L18 8.200"
+PLUS_L, PLUS_M, PLUS_S = "M12 3.600v16.800M3.600 12h16.800", "M12 5.400v13.200M5.400 12h13.200", "M12 6.600v10.800M6.600 12h10.800"
+X_L, X_S = "M4.800 4.800l14.400 14.400M19.200 4.800L4.800 19.200", "M6.800 6.800l10.400 10.400M17.200 6.800L6.800 17.200"
+
+for turn, side in enumerate(("up", "right", "down", "left")):
+    ICONS[f"arrow_large_{side}"] = spin(line("M12 20V4.400M4.800 11.200L12 4l7.200 7.200"), turn * 90)
+    ICONS[f"arrow_small_{side}"] = spin(line("M12 18.600V6.200M7 10.800l5-5 5 5"), turn * 90)
+    ICONS[f"chevron_large_{side}"] = spin(line("M4.600 15.600L12 8.200l7.400 7.400"), turn * 90)
+    ICONS[f"chevron_small_{side}"] = spin(line("M7 14.400l5-5 5 5"), turn * 90)
+ICONS |= {
+    "arrow_angle_left_up": line("M8 3.600L3.600 8 8 12.400M4 8h8.400a6.400 6.400 0 0 1 6.400 6.400v5.800"),
+    "arrow_angle_right_up": line("M16 3.600L20.400 8 16 12.400M20 8h-8.400a6.400 6.400 0 0 0-6.400 6.400v5.800"),
+    "arrows_left_right": line("M7.200 3.400L3.400 7.200 7.200 11M3.800 7.200h16.400M16.800 13l3.800 3.800-3.800 3.800M20.200 16.800H3.800"),
+    "arrows_up_down": line("M3.400 7.200l3.800-3.800L11 7.200M7.200 3.800v16.400M13 16.800l3.800 3.800 3.800-3.800M16.800 20.200V3.800"),
+    "double_chevron_small_right": line("M6 6.800l5.200 5.200L6 17.200M12.800 6.800L18 12l-5.200 5.200"),
+    "link_external_medium": line("M5 19L18.600 5.400M9 5h10v10"), "link_external_small": line("M6 18L17.400 6.600M9.600 6.200h8.200v8.200"),
+    "undo": line("M3.600 7v6.400H10M4 13c4-5.200 11.800-5.600 16.400 1.400"), "redo": line("M20.400 7v6.400H14M20 13C16 7.800 8.200 7.400 3.600 14.400"),
+    "retry": line("M19.800 3.600v5.200h-5.200M19.400 8.600A8.400 8.400 0 1 0 20.400 12.600"),
+    "refresh": line("M20 3.600v5h-5M4.200 10A8.200 8.200 0 0 1 19.600 8.400M4 20.400v-5h5M19.800 14A8.200 8.200 0 0 1 4.400 15.600"),
+    "x_large": line(X_L), "x_large_bold": line(X_L, 3.2), "x_small": line(X_S), "x_small_bold": line(X_S, 3.2),
+    "checkmark_large": lit(TICK_L), "checkmark_large_bold": lit(TICK_L, 2.9), "checkmark_small": lit(TICK_S), "checkmark_small_bold": lit(TICK_S, 2.9),
+    "double_checkmark": lit("M2.800 13l3.800 3.800M8.600 13l3.800 3.800L21 8.200"),
+    "plus_large": lit(PLUS_L), "plus_medium": lit(PLUS_M), "plus_small": lit(PLUS_S),
+    "circle_check": disc("M7.400 12.400l3.200 3.100 6-6.300"), "circle_plus": disc("M12 7.400v9.200M7.400 12h9.200"), "circle_minus": disc("M7.400 12h9.200"),
+    "circle_x": disc("M8.600 8.600l6.800 6.800M15.400 8.600l-6.800 6.800"), "circle_error": disc("M12 6.800v6", hole(12, 16.8)),
+    "circle_information": disc("M12 11.400v5.800", hole(12, 7.4)), "circle_question": disc("M9.200 9.400a2.900 2.900 0 1 1 4.400 2.500c-1 .6-1.600 1.100-1.600 2.100", hole(12, 17.4)),
+    "circle_play": cut(dot(12, 12, 10.4), '<path d="M10 8.400l5.800 3.600-5.800 3.600z" fill="#000" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/>'),
+}
 ALIASES = {"bell_z": "bell", "announcements_lock": "announcements", "announcements_warning": "announcements",
            "pencil_sparkle": "pencil", "new_user_simple": "user", "shop_sparkle": "shop", "boost_gem_outline": "boost_gem"}
 
@@ -212,7 +247,7 @@ def main():
         (out / f"ic_mana_{name}@3x.png").write_bytes(data)
         pictures[name] = img
     (PACK / "manifest.toml").write_text(
-        'id = "miyu"\nname = "Miyu"\nversion = "0.0.2"\ndescription = "Round pink icons with hearts, paws and cat ears."\n\n'
+        'id = "miyu"\nname = "Miyu"\nversion = "0.0.3"\ndescription = "Round pink icons with hearts, paws and cat ears."\n\n'
         '[[authors]]\nname = "xMimiez"\nid = "0"\n\n[aliases]\n'
         + "".join(f'ic_mana_{a} = "ic_mana_{b}"\n' for a, b in ALIASES.items()), "utf-8", newline="\n")
     print(len(ICONS), "icons,", len(ALIASES), "aliases")

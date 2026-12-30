@@ -1,6 +1,6 @@
 id = "miyu"
 name = "Miyu"
-version = "0.0.2"
+version = "0.0.3"
 description = "Round pink icons with hearts, paws and cat ears."
 
 [[authors]]
